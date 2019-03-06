@@ -12,25 +12,25 @@ namespace Api.Authentication.Services
         private readonly ILogger<SignService> _logger;
         private readonly IDatabaseAccessService _databaseAccessService;
 
-        public SignService (ILogger<SignService> logger, IDatabaseAccessService databaseAccessService)
+        public SignService(ILogger<SignService> logger, IDatabaseAccessService databaseAccessService)
         {
             _logger = logger;
             _databaseAccessService = databaseAccessService;
         }
 
         // TODO: reduce db calls, we are hitting it 3x!!
-        public bool SignUp (string reqId, SignUpRequest req)
+        public void SignUp(string reqId, SignUpRequest req)
         {
             try
             {
-                _logger.LogInformation ($"{nameof(SignUp)} - Invoked. (Request ID: {reqId})");
+                _logger.LogInformation($"{nameof(SignUp)} - Invoked. (Request ID: {reqId})");
 
-                InputValidationHelpers.ValidateEmail (req.Email);
-                InputValidationHelpers.ValidateUsername (req.Username);
-                InputValidationHelpers.ValidatePasswordWithoutComplexityRequirements (req.Password);
+                InputValidationHelpers.ValidateEmail(req.Email);
+                InputValidationHelpers.ValidateUsername(req.Username);
+                InputValidationHelpers.ValidatePasswordWithoutComplexityRequirements(req.Password);
 
-                var emailExists = _databaseAccessService.GetUserByEmail (req.Email) != null;
-                var usernameExists = _databaseAccessService.GetUserByUsername (req.Username) != null;
+                var emailExists = _databaseAccessService.GetUserByEmail(req.Email) != null;
+                var usernameExists = _databaseAccessService.GetUserByUsername(req.Username) != null;
 
                 // TODO: better error response than this
                 var errorSource = emailExists ?
@@ -43,51 +43,105 @@ namespace Api.Authentication.Services
 
                 if (errorSource != null)
                 {
-                    throw new AuthenticationServiceException ("User already exists", 4000, errorSource);
+                    throw new AuthenticationServiceException("User already exists", 4000, errorSource);
                 }
 
-                var userId = Guid.NewGuid ().ToString ();
-                var passwordHash = BCrypt.Net.BCrypt.HashPassword (req.Password);
+                var userId = Guid.NewGuid().ToString();
+                var passwordHash = BCrypt.Net.BCrypt.HashPassword(req.Password);
 
-                _databaseAccessService.CreateUser (userId, req.Email, req.Username, passwordHash);
+                _databaseAccessService.CreateUser(userId, req.Email, req.Username, passwordHash);
 
                 // TODO: send email verification
-
-                return true;
             }
             catch (AuthenticationServiceException e)
             {
-                LogError (e.Message, nameof (SignUp), reqId);
+                LogError(e.Message, nameof(SignUp), reqId);
                 throw;
             }
             catch (Exception e)
             {
-                LogError (e.Message, nameof (SignUp), reqId);
-                throw new AuthenticationServiceException (e.Message, 5000, "Sign up");
+                LogError(e.Message, nameof(SignUp), reqId);
+                throw new Exception("An unexpected error occurred");
             }
         }
 
-        public bool SignIn (string reqId, SignInRequest req)
+        public void SignIn(string reqId, SignInRequest req)
         {
-            // TODO: Log start of method
+            try
+            {
+                _logger.LogInformation($"{nameof(SignIn)} - Invoked. (Request ID: {reqId})");
 
-            //ValidateEmail(req.Email);
-            //ValidatePassword(req.Password);
+                InputValidationHelpers.ValidateEmail(req.Email);
+                InputValidationHelpers.ValidatePasswordWithoutComplexityRequirements(req.Password);
 
-            // var user = get user from db here!!!
-            //var isPasswordValid = BCrypt.Net.BCrypt.Verify(req.Password, user.PasswordHash);
+                var user = _databaseAccessService.GetUserByEmail(req.Email);
 
-            throw new NotImplementedException ();
+                if (user == null)
+                {
+                    throw new AuthenticationServiceException("Incorrect username or password", 4000, "sign in");
+                }
+
+                if (!BCrypt.Net.BCrypt.Verify(req.Password, user.PasswordHash))
+                {
+                    var maxFailedAttempts = 5; // TODO: move to config
+                    var newFailedAttempts = user.FailedConsecutiveSignInAttempts + 1;
+
+                    // TODO: log
+
+                    // TODO: increment failed attempts
+
+                    if(newFailedAttempts >= maxFailedAttempts)
+                    {
+                        // TODO: lock user 
+                    }
+
+                    throw new AuthenticationServiceException("Incorrect username or password", 4000, "sign in");
+                }
+
+                if (!user.IsActive)
+                {
+                    throw new AuthenticationServiceException("User is deactivated", 4000, "sign in");
+                }
+
+                if (user.IsLockedOut)
+                {
+                    throw new AuthenticationServiceException("User is locked out", 4000, "sign in");
+                }
+
+                if (!user.IsEmailVerified)
+                {
+                    throw new AuthenticationServiceException("Email not verified", 4000, "sign in");
+                }
+
+                // user has successfully signed in at this point
+
+                if (user.FailedConsecutiveSignInAttempts > 0)
+                {
+                    // TODO: reset failed signins to 0
+                }
+
+                // TODO: set last sign in
+            }
+            catch (AuthenticationServiceException e)
+            {
+                LogError(e.Message, nameof(SignIn), reqId);
+                throw;
+            }
+            catch (Exception e)
+            {
+                LogError(e.Message, nameof(SignIn), reqId);
+                throw new Exception("An unexpected error occurred");
+            }
         }
 
-        public bool SignOut (string reqId)
+        public void SignOut(string reqId)
         {
-            throw new NotImplementedException ();
+            throw new NotImplementedException();
         }
 
-        private void LogError (string message, string method, string reqId)
+        private void LogError(string message, string method, string reqId)
         {
-            _logger.LogError ($"${method} failed (Request ID: {reqId}) with error message: {message}");
+            _logger.LogError($"${method} failed(Request ID: {reqId}) with error message: {message}");
         }
     }
 }

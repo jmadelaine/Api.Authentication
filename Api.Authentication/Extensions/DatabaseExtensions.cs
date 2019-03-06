@@ -7,21 +7,21 @@ namespace Api.Authentication.Extensions
 {
     public static class DatabaseExtensions
     {
-        public static T CastRecordToObject<T> (this IReadOnlyDictionary<string, object> record)
+        public static T CastRecordToObject<T>(this IReadOnlyDictionary<string, object> record)
         {
-            return JsonConvert.DeserializeObject<T> (JsonConvert.SerializeObject (record));
+            return JsonConvert.DeserializeObject<T>(JsonConvert.SerializeObject(record));
         }
 
-        public static IReadOnlyDictionary<string, object> GetOneRecord (this IStatementResult result)
+        public static IReadOnlyDictionary<string, object> GetOneRecord(this IStatementResult result)
         {
-            if (result == null)
+            if(result == null)
             {
                 return null;
             }
 
-            var records = result.ToList ();
+            var records = result.ToList();
 
-            if (records.Count < 1)
+            if(records.Count < 1)
             {
                 return null;
             }
@@ -29,19 +29,19 @@ namespace Api.Authentication.Extensions
             return records[0].Values;
         }
 
-        public static List<IReadOnlyDictionary<string, object>> GetAllRecords (this IStatementResult result)
+        public static List<IReadOnlyDictionary<string, object>> GetAllRecords(this IStatementResult result)
         {
-            if (result == null)
+            if(result == null)
             {
-                return new List<IReadOnlyDictionary<string, object>> ();
+                return new List<IReadOnlyDictionary<string, object>>();
             }
 
-            var records = result.ToList ();
-            var values = new List<IReadOnlyDictionary<string, object>> ();
+            var records = result.ToList();
+            var values = new List<IReadOnlyDictionary<string, object>>();
 
-            foreach (var record in records)
+            foreach(var record in records)
             {
-                values.Add (record.Values);
+                values.Add(record.Values);
             }
 
             return values;

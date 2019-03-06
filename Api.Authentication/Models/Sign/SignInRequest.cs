@@ -2,19 +2,13 @@
 {
     public class SignInRequest
     {
-        public SignInRequest (string email, string password)
+        public SignInRequest(string email, string password)
         {
             Email = email;
             Password = password;
         }
 
-        public string Email
-        {
-            get;
-        }
-        public string Password
-        {
-            get;
-        }
+        public string Email { get; }
+        public string Password { get; }
     }
 }

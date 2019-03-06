@@ -2,14 +2,11 @@
 {
     public class SendResetEmailRequest
     {
-        public SendResetEmailRequest (string email)
+        public SendResetEmailRequest(string email)
         {
             Email = email;
         }
 
-        public string Email
-        {
-            get;
-        }
+        public string Email { get; }
     }
 }

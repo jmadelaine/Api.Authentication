@@ -2,19 +2,13 @@
 {
     public class PasswordChangeRequest
     {
-        public PasswordChangeRequest (string oldPassword, string newPassword)
+        public PasswordChangeRequest(string oldPassword, string newPassword)
         {
             OldPassword = oldPassword;
             NewPassword = newPassword;
         }
 
-        public string OldPassword
-        {
-            get;
-        }
-        public string NewPassword
-        {
-            get;
-        }
+        public string OldPassword { get; }
+        public string NewPassword { get; }
     }
 }

@@ -5,9 +5,9 @@ namespace Api.Authentication.Database
 {
     public static class QueryParams
     {
-        public static IDictionary<string, object> CreateUser (string id, string email, string username, string passwordHash)
+        public static IDictionary<string, object> CreateUser(string id, string email, string username, string passwordHash)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",
@@ -28,9 +28,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> GetUserByEmail (string email)
+        public static IDictionary<string, object> GetUserByEmail(string email)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "email",
@@ -39,9 +39,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> GetUserByUsername (string username)
+        public static IDictionary<string, object> GetUserByUsername(string username)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "username",
@@ -50,9 +50,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> SetUserIsLockedOut (string id, bool isLockedOut)
+        public static IDictionary<string, object> SetUserIsLockedOut(string id, bool isLockedOut)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",
@@ -65,9 +65,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> SetUserLastSignIn (string id, DateTime lastSignIn)
+        public static IDictionary<string, object> SetUserLastSignIn(string id, DateTime lastSignIn)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",
@@ -80,9 +80,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> SetUserFailedConsecutiveSignInAttempts (string id, int failedConsecutiveSignInAttempts)
+        public static IDictionary<string, object> SetUserFailedConsecutiveSignInAttempts(string id, int failedConsecutiveSignInAttempts)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",
@@ -95,9 +95,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> SetUserIsEmailVerified (string id, bool isEmailVerified)
+        public static IDictionary<string, object> SetUserIsEmailVerified(string id, bool isEmailVerified)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",
@@ -110,9 +110,9 @@ namespace Api.Authentication.Database
             };
         }
 
-        public static IDictionary<string, object> SetUserPasswordResetHash (string id, string passwordResetHash)
+        public static IDictionary<string, object> SetUserPasswordResetHash(string id, string passwordResetHash)
         {
-            return new Dictionary<string, object> ()
+            return new Dictionary<string, object>()
             {
                 {
                     "id",

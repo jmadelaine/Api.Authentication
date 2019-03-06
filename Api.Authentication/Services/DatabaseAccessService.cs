@@ -14,179 +14,179 @@ namespace Api.Authentication.Services
         private readonly DatabaseSettings _databaseSettings;
         private readonly IDriver _driver;
 
-        public DatabaseAccessService (IOptions<DatabaseSettings> options)
+        public DatabaseAccessService(IOptions<DatabaseSettings> options)
         {
             _databaseSettings = options.Value;
-            _driver = GraphDatabase.Driver (
+            _driver = GraphDatabase.Driver(
                 _databaseSettings.Uri,
-                AuthTokens.Basic (
+                AuthTokens.Basic(
                     _databaseSettings.User,
                     _databaseSettings.Password));
         }
 
-        public void CreateUser (string id, string email, string username, string passwordHash)
+        public void CreateUser(string id, string email, string username, string passwordHash)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.CreateUser,
-                    QueryParams.CreateUser (id, email, username, passwordHash));
+                    QueryParams.CreateUser(id, email, username, passwordHash));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public User GetUserByEmail (string email)
+        public User GetUserByEmail(string email)
         {
             try
             {
                 User user = null;
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.GetUserByEmail,
-                    QueryParams.GetUserByEmail (email));
+                    QueryParams.GetUserByEmail(email));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
 
-                var record = res.GetOneRecord ();
-                user = record.CastRecordToObject<User> ();
+                var record = res.GetOneRecord();
+                user = record.CastRecordToObject<User>();
 
                 return user;
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public User GetUserByUsername (string username)
+        public User GetUserByUsername(string username)
         {
             try
             {
                 User user = null;
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.GetUserByUsername,
-                    QueryParams.GetUserByUsername (username));
+                    QueryParams.GetUserByUsername(username));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
 
-                var record = res.GetOneRecord ();
-                user = record.CastRecordToObject<User> ();
+                var record = res.GetOneRecord();
+                user = record.CastRecordToObject<User>();
 
                 return user;
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public void SetUserIsLockedOut (string id, bool isLockedOut)
+        public void SetUserIsLockedOut(string id, bool isLockedOut)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.SetUserIsLockedOut,
-                    QueryParams.SetUserIsLockedOut (id, isLockedOut));
+                    QueryParams.SetUserIsLockedOut(id, isLockedOut));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public void SetUserLastSignIn (string id, DateTime lastSignIn)
+        public void SetUserLastSignIn(string id, DateTime lastSignIn)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.SetUserLastSignIn,
-                    QueryParams.SetUserLastSignIn (id, lastSignIn));
+                    QueryParams.SetUserLastSignIn(id, lastSignIn));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public void SetUserFailedConsecutiveSignInAttempts (string id, int failedConsecutiveSignInAttempts)
+        public void SetUserFailedConsecutiveSignInAttempts(string id, int failedConsecutiveSignInAttempts)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.SetUserFailedConsecutiveSignInAttempts,
-                    QueryParams.SetUserFailedConsecutiveSignInAttempts (id, failedConsecutiveSignInAttempts));
+                    QueryParams.SetUserFailedConsecutiveSignInAttempts(id, failedConsecutiveSignInAttempts));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public void SetUserIsEmailVerified (string id, bool isEmailVerified)
+        public void SetUserIsEmailVerified(string id, bool isEmailVerified)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.SetUserIsEmailVerified,
-                    QueryParams.SetUserIsEmailVerified (id, isEmailVerified));
+                    QueryParams.SetUserIsEmailVerified(id, isEmailVerified));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        public void SetUserPasswordResetHash (string id, string passwordResetHash)
+        public void SetUserPasswordResetHash(string id, string passwordResetHash)
         {
             try
             {
-                var statement = new Statement (
+                var statement = new Statement(
                     Queries.SetUserPasswordResetHash,
-                    QueryParams.SetUserPasswordResetHash (id, passwordResetHash));
+                    QueryParams.SetUserPasswordResetHash(id, passwordResetHash));
 
-                var res = RunStatement (statement);
+                var res = RunStatement(statement);
                 // TODO: check result for db exception
             }
-            catch (Exception e)
+            catch(Exception e)
             {
-                throw new AuthenticationServiceException (e.Message, 5000, "database error");
+                throw new AuthenticationServiceException(e.Message, 5000, "database error");
             }
         }
 
-        private IStatementResult RunStatement (Statement statement)
+        private IStatementResult RunStatement(Statement statement)
         {
             IStatementResult res = null;
 
-            using (var session = _driver.Session ())
+            using(var session = _driver.Session())
             {
-                res = session.Run (statement);
+                res = session.Run(statement);
             }
 
             return res;
         }
 
-        public void Dispose ()
+        public void Dispose()
         {
-            _driver?.Dispose ();
+            _driver?.Dispose();
         }
     }
 }

@@ -2,24 +2,15 @@
 {
     public class SignUpRequest
     {
-        public SignUpRequest (string email, string username, string password)
+        public SignUpRequest(string email, string username, string password)
         {
             Email = email;
             Username = username;
             Password = password;
         }
 
-        public string Email
-        {
-            get;
-        }
-        public string Username
-        {
-            get;
-        }
-        public string Password
-        {
-            get;
-        }
+        public string Email { get; }
+        public string Username { get; }
+        public string Password { get; }
     }
 }

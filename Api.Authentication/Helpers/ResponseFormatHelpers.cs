@@ -1,16 +1,17 @@
 ﻿using Api.Authentication.Models.Exceptions;
 using Microsoft.AspNetCore.Mvc;
+using System;
 
 namespace Api.Authentication.Helpers
 {
     public static class ResponseFormatHelpers
     {
-        public static IActionResult FormatSuccesfulResult (object result)
+        public static IActionResult FormatSuccesfulResult(object result)
         {
-            return new OkObjectResult (result);
+            return new OkObjectResult(result);
         }
 
-        public static IActionResult FormatAuthenticationServiceException (AuthenticationServiceException e)
+        public static IActionResult FormatAuthenticationServiceException(AuthenticationServiceException e)
         {
             var error = new AuthenticationServiceError
             {
@@ -19,7 +20,7 @@ namespace Api.Authentication.Helpers
                 Message = e.Message
             };
 
-            return new BadRequestObjectResult (error);
+            return new BadRequestObjectResult(error);
         }
     }
 }
