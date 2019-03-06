@@ -1,0 +1,3 @@
+# Api.Authentication
+
+.NET Core 2.1
