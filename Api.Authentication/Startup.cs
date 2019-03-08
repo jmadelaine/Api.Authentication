@@ -1,59 +1,31 @@
-﻿using System;
-using Api.Authentication.Models.Database;
+﻿using Api.Base;
 using Api.Authentication.Services;
 using Api.Authentication.Services.Interfaces;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using Api.Authentication.Models.Configuration;
 
 namespace Api.Authentication
 {
-    public class Startup
+    public class Startup : StartupBase
     {
-        public Startup(IConfiguration configuration)
+        public Startup(IConfiguration configuration) : base(configuration)
         {
-            Configuration = configuration;
+
         }
 
-        public IConfiguration Configuration { get; }
-
-        public void ConfigureServices(IServiceCollection services)
+        protected override void ConfigureApplicationServices(IServiceCollection services)
         {
-            services.AddMvc();
-
-            // Logging
-            services.AddSingleton<ILoggerFactory, LoggerFactory>();
-            services.AddSingleton(typeof(ILogger<>), typeof(Logger<>));
-            services.AddLogging(loggingBuilder => loggingBuilder
-                .AddConsole()
-                .AddDebug()
-                .AddFilter("System", LogLevel.Information)
-                .AddFilter("Microsoft", LogLevel.Information)
-                .SetMinimumLevel(LogLevel.Information));
-
             // Singletons
             services.AddSingleton<IDatabaseAccessService, DatabaseAccessService>();
 
             // Transients
+            services.AddTransient<ITokenService, TokenService>();
             services.AddTransient<ISignService, SignService>();
+            services.AddTransient<IPasswordService, PasswordService>();
 
             // Config
-            services.Configure<DatabaseSettings>(Configuration.GetSection("DatabaseSettings"));
-        }
-
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
-        {
-            if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
-            {
-                app.UseCors(builder =>
-                {
-                    builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
-                });
-            }
-
-            app.UseMvc();
+            services.Configure<AuthenticationServiceSettings>(Configuration.GetSection("AuthenticationServiceSettings"));
         }
     }
 }

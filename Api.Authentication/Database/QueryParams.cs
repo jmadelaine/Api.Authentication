@@ -9,22 +9,10 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "email",
-                    email
-                },
-                {
-                    "username",
-                    username
-                },
-                {
-                    "passwordHash",
-                    passwordHash
-                }
+                { "id", id },
+                { "email", email },
+                { "username", username },
+                { "passwordHash", passwordHash }
             };
         }
 
@@ -32,10 +20,7 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "email",
-                    email
-                }
+                { "email", email }
             };
         }
 
@@ -43,10 +28,7 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "username",
-                    username
-                }
+                { "username", username }
             };
         }
 
@@ -54,29 +36,17 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "isLockedOut",
-                    isLockedOut
-                }
+                { "id", id },
+                { "isLockedOut", isLockedOut }
             };
         }
 
-        public static IDictionary<string, object> SetUserLastSignIn(string id, DateTime lastSignIn)
+        public static IDictionary<string, object> SetUserLastSignInUtc(string id, DateTime lastSignInUtc)
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "lastSignIn",
-                    lastSignIn
-                }
+                { "id", id },
+                { "lastSignInUtc", lastSignInUtc }
             };
         }
 
@@ -84,14 +54,8 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "failedConsecutiveSignInAttempts",
-                    failedConsecutiveSignInAttempts
-                }
+                { "id", id },
+                { "failedConsecutiveSignInAttempts", failedConsecutiveSignInAttempts }
             };
         }
 
@@ -99,14 +63,8 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "isEmailVerified",
-                    isEmailVerified
-                }
+                { "id", id },
+                { "isEmailVerified", isEmailVerified }
             };
         }
 
@@ -114,14 +72,8 @@ namespace Api.Authentication.Database
         {
             return new Dictionary<string, object>()
             {
-                {
-                    "id",
-                    id
-                },
-                {
-                    "passwordResetHash",
-                    passwordResetHash
-                },
+                { "id", id },
+                { "passwordResetHash", passwordResetHash }
             };
         }
     }

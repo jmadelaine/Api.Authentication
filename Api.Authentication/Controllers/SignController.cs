@@ -3,7 +3,6 @@ using Api.Authentication.Models.Exceptions;
 using Api.Authentication.Models.Sign;
 using Api.Authentication.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System;
 
 namespace Api.Authentication.Controllers
 {
@@ -38,8 +37,8 @@ namespace Api.Authentication.Controllers
         {
             try
             {
-                _signService.SignIn(reqId, req);
-                return ResponseFormatHelpers.FormatSuccesfulResult(null);
+                var result = _signService.SignIn(reqId, req);
+                return ResponseFormatHelpers.FormatSuccesfulResult(result);
             }
             catch(AuthenticationServiceException e)
             {
@@ -48,7 +47,7 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("out")]
-        public IActionResult SignOut([FromHeader(Name = "X-Request-ID")] string reqId)
+        public IActionResult SignOut([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] SignOutRequest req)
         {
             try
             {

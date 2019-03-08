@@ -1,21 +1,31 @@
 ﻿using System;
 using Api.Authentication.Helpers;
+using Api.Authentication.Models.Configuration;
 using Api.Authentication.Models.Exceptions;
 using Api.Authentication.Models.Sign;
 using Api.Authentication.Services.Interfaces;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Api.Authentication.Services
 {
     public class SignService : ISignService
     {
+        private readonly AuthenticationServiceSettings _authenticationServiceSettings;
         private readonly ILogger<SignService> _logger;
         private readonly IDatabaseAccessService _databaseAccessService;
+        private readonly ITokenService _tokenService;
 
-        public SignService(ILogger<SignService> logger, IDatabaseAccessService databaseAccessService)
+        public SignService(
+            IOptions<AuthenticationServiceSettings> options,
+            ILogger<SignService> logger,
+            IDatabaseAccessService databaseAccessService,
+            ITokenService tokenService)
         {
+            _authenticationServiceSettings = options.Value;
             _logger = logger;
             _databaseAccessService = databaseAccessService;
+            _tokenService = tokenService;
         }
 
         // TODO: reduce db calls, we are hitting it 3x!!
@@ -65,7 +75,7 @@ namespace Api.Authentication.Services
             }
         }
 
-        public void SignIn(string reqId, SignInRequest req)
+        public SignInResponse SignIn(string reqId, SignInRequest req)
         {
             try
             {
@@ -74,6 +84,7 @@ namespace Api.Authentication.Services
                 InputValidationHelpers.ValidateEmail(req.Email);
                 InputValidationHelpers.ValidatePasswordWithoutComplexityRequirements(req.Password);
 
+                /*
                 var user = _databaseAccessService.GetUserByEmail(req.Email);
 
                 if (user == null)
@@ -83,16 +94,14 @@ namespace Api.Authentication.Services
 
                 if (!BCrypt.Net.BCrypt.Verify(req.Password, user.PasswordHash))
                 {
-                    var maxFailedAttempts = 5; // TODO: move to config
+                    _logger.LogInformation($"Incorrect password.");
+
                     var newFailedAttempts = user.FailedConsecutiveSignInAttempts + 1;
+                    _databaseAccessService.SetUserFailedConsecutiveSignInAttempts(user.Id, newFailedAttempts);
 
-                    // TODO: log
-
-                    // TODO: increment failed attempts
-
-                    if(newFailedAttempts >= maxFailedAttempts)
+                    if (newFailedAttempts >= _authenticationServiceSettings.MaxFailedSignInAttempts)
                     {
-                        // TODO: lock user 
+                        _databaseAccessService.SetUserIsLockedOut(user.Id, true);
                     }
 
                     throw new AuthenticationServiceException("Incorrect username or password", 4000, "sign in");
@@ -113,14 +122,23 @@ namespace Api.Authentication.Services
                     throw new AuthenticationServiceException("Email not verified", 4000, "sign in");
                 }
 
-                // user has successfully signed in at this point
+
+                // TODO: create jwt here
 
                 if (user.FailedConsecutiveSignInAttempts > 0)
                 {
-                    // TODO: reset failed signins to 0
+                    _databaseAccessService.SetUserFailedConsecutiveSignInAttempts(user.Id, 0);
                 }
 
-                // TODO: set last sign in
+                _databaseAccessService.SetUserLastSignInUtc(user.Id, DateTime.UtcNow);
+    */
+                var tokenPayload = new TokenPayload(
+                    _authenticationServiceSettings.AccessTokenLifetimeInSeconds,
+                    req.Email);
+
+                var token = _tokenService.CreateToken(tokenPayload);
+
+                return new SignInResponse(token);
             }
             catch (AuthenticationServiceException e)
             {

@@ -1,4 +1,4 @@
-﻿namespace Api.Authentication.Models.Database
+﻿namespace Api.Base
 {
     public class DatabaseSettings
     {

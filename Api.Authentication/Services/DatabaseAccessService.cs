@@ -4,6 +4,7 @@ using Api.Authentication.Extensions;
 using Api.Authentication.Models.Database;
 using Api.Authentication.Models.Exceptions;
 using Api.Authentication.Services.Interfaces;
+using Api.Base;
 using Microsoft.Extensions.Options;
 using Neo4j.Driver.V1;
 
@@ -104,13 +105,13 @@ namespace Api.Authentication.Services
             }
         }
 
-        public void SetUserLastSignIn(string id, DateTime lastSignIn)
+        public void SetUserLastSignInUtc(string id, DateTime lastSignInUtc)
         {
             try
             {
                 var statement = new Statement(
-                    Queries.SetUserLastSignIn,
-                    QueryParams.SetUserLastSignIn(id, lastSignIn));
+                    Queries.SetUserLastSignInUtc,
+                    QueryParams.SetUserLastSignInUtc(id, lastSignInUtc));
 
                 var res = RunStatement(statement);
                 // TODO: check result for db exception
