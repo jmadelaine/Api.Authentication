@@ -1,14 +1,20 @@
-﻿namespace Api.Authentication.Services
+﻿using Newtonsoft.Json;
+
+namespace Api.Authentication.Services
 {
-    public class TokenPayload
+    [JsonObject("tokenHeader")]
+    public class TokenHeader
     {
-        public TokenPayload(int lifetimeInSeconds, string email)
+        public TokenHeader(string algorithm, string tokenType)
         {
-            LifetimeInSeconds = lifetimeInSeconds;
-            Email = email;
+            Algorithm = algorithm;
+            TokenType = tokenType;
         }
 
-        public int LifetimeInSeconds { get; }
-        public string Email { get; }
+        [JsonProperty("alg")]
+        public string Algorithm { get; }
+
+        [JsonProperty("typ")]
+        public string TokenType { get; }
     }
 }
