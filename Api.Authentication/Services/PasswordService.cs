@@ -7,7 +7,7 @@ namespace Api.Authentication.Services
 {
     public class PasswordService : IPasswordService
     {
-        public void Change(string reqId, PasswordChangeRequest req)
+        public void Change(PasswordChangeRequest req)
         {
             InputValidationHelpers.ValidatePasswordWithoutComplexityRequirements(req.OldPassword);
             InputValidationHelpers.ValidatePasswordWithComplexityRequirements(req.NewPassword);
@@ -17,7 +17,7 @@ namespace Api.Authentication.Services
             throw new NotImplementedException();
         }
 
-        public void Reset(string reqId, PasswordResetRequest req)
+        public void Reset(PasswordResetRequest req)
         {
             InputValidationHelpers.ValidateResetTokenPresent(req.ResetToken);
             InputValidationHelpers.ValidatePasswordWithComplexityRequirements(req.NewPassword);
@@ -27,7 +27,7 @@ namespace Api.Authentication.Services
             throw new NotImplementedException();
         }
 
-        public void SendResetEmail(string reqId, SendResetEmailRequest req)
+        public void SendResetEmail(SendResetEmailRequest req)
         {
             InputValidationHelpers.ValidateEmail(req.Email);
 

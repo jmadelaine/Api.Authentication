@@ -19,11 +19,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("up")]
-        public IActionResult SignUp([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] SignUpRequest req)
+        public IActionResult SignUp([FromBody] SignUpRequest req)
         {
             try
             {
-                _signService.SignUp(reqId, req);
+                _signService.SignUp(req);
                 return new OkResult();
             }
             catch(AuthenticationServiceException e)
@@ -33,11 +33,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("in")]
-        public IActionResult SignIn([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] SignInRequest req)
+        public IActionResult SignIn([FromBody] SignInRequest req)
         {
             try
             {
-                var result = _signService.SignIn(reqId, req);
+                var result = _signService.SignIn(req);
                 return ResponseFormatHelpers.FormatSuccesfulResult(result);
             }
             catch(AuthenticationServiceException e)
@@ -47,11 +47,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("out")]
-        public IActionResult SignOut([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] SignOutRequest req)
+        public IActionResult SignOut([FromBody] SignOutRequest req)
         {
             try
             {
-                _signService.SignOut(reqId);
+                _signService.SignOut();
                 return new OkResult();
             }
             catch(AuthenticationServiceException e)

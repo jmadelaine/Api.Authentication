@@ -4,8 +4,8 @@ namespace Api.Authentication.Services.Interfaces
 {
     public interface ISignService
     {
-        void SignUp(string reqId, SignUpRequest req);
-        SignInResponse SignIn(string reqId, SignInRequest req);
-        void SignOut(string reqId);
+        void SignUp(SignUpRequest req);
+        SignInResponse SignIn(SignInRequest req);
+        void SignOut();
     }
 }

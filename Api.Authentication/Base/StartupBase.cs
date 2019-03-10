@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.Swagger;
 
@@ -22,16 +21,6 @@ namespace Api.Base
         {
             services.AddMvc();
 
-            // Logging
-            services.AddSingleton<ILoggerFactory, LoggerFactory>();
-            services.AddSingleton(typeof(ILogger<>), typeof(Logger<>));
-            services.AddLogging(loggingBuilder => loggingBuilder
-                .AddConsole()
-                .AddDebug()
-                .AddFilter("System", LogLevel.Information)
-                .AddFilter("Microsoft", LogLevel.Information)
-                .SetMinimumLevel(LogLevel.Information));
-
             // App Config
             services.Configure<AppSettings>(Configuration.GetSection("AppSettings"));
             services.Configure<DatabaseSettings>(Configuration.GetSection("DatabaseSettings"));
@@ -41,26 +30,6 @@ namespace Api.Base
 
             // App Services
             ConfigureApplicationServices(services);
-        }
-
-        protected abstract void ConfigureApplicationServices(IServiceCollection services);
-
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
-        {
-            if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
-            {
-                app.UseCors(builder =>
-                {
-                    builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
-                });
-            }
-
-            app.UseMvc();
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "V1");
-            });
         }
 
         public static void ConfigureSwagger(IServiceCollection services)
@@ -82,6 +51,30 @@ namespace Api.Base
             {
                 options.DescribeAllEnumsAsStrings();
             });
+        }
+
+        protected abstract void ConfigureApplicationServices(IServiceCollection services);
+
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+            {
+                app.UseCors(builder =>
+                {
+                    builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+                });
+            }
+
+            app.UseMiddleware<CorrelationIdMiddleware>();
+
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "V1");
+            });
+
+            app.UseMvc();
+
         }
     }
 }

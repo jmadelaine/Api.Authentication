@@ -1,14 +1,46 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
+using Serilog;
+using Serilog.Events;
+using Serilog.Formatting.Compact;
 
 namespace Api.Base
 {
     public abstract class ProgramBase<TStartup> where TStartup : class
     {
-        protected static void MainEntryPoint(string[] args)
+        protected static int MainEntryPoint(string[] args)
         {
-            CreateWebHost().Run();
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Debug()
+                .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                .Enrich.FromLogContext()
+                .WriteTo.Console()
+                .WriteTo.File(
+                    new CompactJsonFormatter(),
+                    $"{Directory.GetCurrentDirectory()}\\logs\\app.log",
+                    fileSizeLimitBytes: 5_000_000,
+                    rollOnFileSizeLimit: true,
+                    shared: true,
+                    flushToDiskInterval: TimeSpan.FromSeconds(1))
+                .CreateLogger();
+
+            try
+            {
+                Log.Information("Starting web host");
+                CreateWebHost().Run();
+                return 0;
+            }
+            catch (Exception e)
+            {
+                Log.Fatal(e, "Web host terminated unexpectedly");
+                return 1;
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
         }
 
         protected static IWebHost CreateWebHost()
@@ -25,6 +57,7 @@ namespace Api.Base
                 .UseConfiguration(config)
                 .UseContentRoot(Directory.GetCurrentDirectory())
                 .UseStartup<TStartup>()
+                .UseSerilog()
                 .Build();
 
             return host;

@@ -1,11 +1,11 @@
 ﻿using Newtonsoft.Json;
 
-namespace Api.Authentication.Services
+namespace Api.Authentication.Models.AccessToken
 {
-    [JsonObject("tokenHeader")]
-    public class TokenHeader
+    [JsonObject("accessTokenHeader")]
+    public class AccessTokenHeader
     {
-        public TokenHeader(string algorithm, string tokenType)
+        public AccessTokenHeader(string algorithm, string tokenType)
         {
             Algorithm = algorithm;
             TokenType = tokenType;

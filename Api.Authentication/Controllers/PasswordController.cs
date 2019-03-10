@@ -19,11 +19,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("change")]
-        public IActionResult Change([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] PasswordChangeRequest req)
+        public IActionResult Change([FromBody] PasswordChangeRequest req)
         {
             try
             {
-                _passwordService.Change(reqId, req);
+                _passwordService.Change(req);
                 return new OkResult();
             }
             catch(AuthenticationServiceException e)
@@ -33,11 +33,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("reset")]
-        public IActionResult Reset([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] PasswordResetRequest req)
+        public IActionResult Reset([FromBody] PasswordResetRequest req)
         {
             try
             {
-                _passwordService.Reset(reqId, req);
+                _passwordService.Reset(req);
                 return new OkResult();
             }
             catch(AuthenticationServiceException e)
@@ -47,11 +47,11 @@ namespace Api.Authentication.Controllers
         }
 
         [HttpPost("sendresetemail")]
-        public IActionResult SendResetEmail([FromHeader(Name = "X-Request-ID")] string reqId, [FromBody] SendResetEmailRequest req)
+        public IActionResult SendResetEmail([FromBody] SendResetEmailRequest req)
         {
             try
             {
-                _passwordService.SendResetEmail(reqId, req);
+                _passwordService.SendResetEmail(req);
                 return new OkResult();
             }
             catch(AuthenticationServiceException e)

@@ -20,7 +20,8 @@ namespace Api.Authentication
             services.AddSingleton<IDatabaseAccessService, DatabaseAccessService>();
 
             // Transients
-            services.AddTransient<ITokenService, TokenService>();
+            services.AddTransient<IAccessTokenService, AccessTokenService>();
+            services.AddTransient<IHashService, HashService>();
             services.AddTransient<ISignService, SignService>();
             services.AddTransient<IPasswordService, PasswordService>();
 

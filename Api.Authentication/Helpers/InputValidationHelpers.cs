@@ -44,7 +44,7 @@ namespace Api.Authentication.Helpers
             // TODO: here we have logic that determines the requirements when setting a new password
             if(string.IsNullOrEmpty(password))
             {
-                throw new AuthenticationServiceException($"Value for ${nameof(password)} is null or empty", 4000, nameof(password));
+                throw new AuthenticationServiceException($"Value for ${nameof(password)} does not meet complexity requirements", 4000, nameof(password));
             }
         }
     }

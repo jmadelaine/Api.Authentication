@@ -1,12 +1,12 @@
 ﻿using Newtonsoft.Json;
 using System;
 
-namespace Api.Authentication.Services
+namespace Api.Authentication.Models.AccessToken
 {
-    [JsonObject("tokenPayload")]
-    public class TokenPayload
+    [JsonObject("accessTokenPayload")]
+    public class AccessTokenPayload
     {
-        public TokenPayload(int lifetimeInSeconds, string email)
+        public AccessTokenPayload(int lifetimeInSeconds, string userId)
         {
             var minLifetimeInSeconds = 60;
             var now = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
@@ -21,7 +21,7 @@ namespace Api.Authentication.Services
             NotBefore = now - 60;
             IssuedAt = now;
             JwtId = "";
-            Email = email;
+            UserId = userId;
         }
 
         [JsonProperty("iss")]
@@ -45,7 +45,7 @@ namespace Api.Authentication.Services
         [JsonProperty("jti")]
         public string JwtId { get; }
 
-        [JsonProperty("email")]
-        public string Email { get; }
+        [JsonProperty("userId")]
+        public string UserId { get; }
     }
 }
