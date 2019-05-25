@@ -16,6 +16,14 @@ namespace Api.Authentication.Database
             };
         }
 
+        public static IDictionary<string, object> GetUserById(string id)
+        {
+            return new Dictionary<string, object>()
+            {
+                { "id", id }
+            };
+        }
+
         public static IDictionary<string, object> GetUserByEmail(string email)
         {
             return new Dictionary<string, object>()

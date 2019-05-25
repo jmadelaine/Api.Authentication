@@ -189,5 +189,10 @@ namespace Api.Authentication.Services
         {
             _driver?.Dispose();
         }
+
+        public User GetUserById(string id)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

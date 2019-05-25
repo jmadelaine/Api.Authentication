@@ -6,6 +6,7 @@ namespace Api.Authentication.Services.Interfaces
     public interface IDatabaseAccessService
     {
         void CreateUser(string id, string email, string username, string passWordHash);
+        User GetUserById(string id);
         User GetUserByEmail(string email);
         User GetUserByUsername(string username);
         void SetUserIsLockedOut(string id, bool isLockedOut);

@@ -1,4 +1,4 @@
-﻿namespace Api.Authentication.Models.Sign
+﻿namespace Api.Authentication.Models.Authenticate
 {
     public class SignUpRequest
     {

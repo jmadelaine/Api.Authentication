@@ -19,7 +19,7 @@ namespace Api.Authentication.Services
 
         public void Reset(PasswordResetRequest req)
         {
-            InputValidationHelpers.ValidateResetTokenPresent(req.ResetToken);
+            InputValidationHelpers.ValidateTokenPresent(req.ResetToken);
             InputValidationHelpers.ValidatePasswordWithComplexityRequirements(req.NewPassword);
 
             // TODO: 

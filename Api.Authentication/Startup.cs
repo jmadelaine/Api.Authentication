@@ -17,16 +17,20 @@ namespace Api.Authentication
         protected override void ConfigureApplicationServices(IServiceCollection services)
         {
             // Singletons
-            services.AddSingleton<IDatabaseAccessService, DatabaseAccessService>();
+            services
+                .AddSingleton<IDatabaseAccessService, DatabaseAccessServiceMock>();
+            // TODO: Currently using mock db access service. Change for prod
 
             // Transients
-            services.AddTransient<IAccessTokenService, AccessTokenService>();
-            services.AddTransient<IHashService, HashService>();
-            services.AddTransient<ISignService, SignService>();
-            services.AddTransient<IPasswordService, PasswordService>();
+            services
+                .AddTransient<ITokenService, TokenService>()
+                .AddTransient<IHashService, HashService>()
+                .AddTransient<IAuthenticateService, AuthenticateService>()
+                .AddTransient<IPasswordService, PasswordService>();
 
             // Config
-            services.Configure<AuthenticationServiceSettings>(Configuration.GetSection("AuthenticationServiceSettings"));
+            services
+                .Configure<AuthenticationServiceSettings>(Configuration.GetSection("AuthenticationServiceSettings"));
         }
     }
 }

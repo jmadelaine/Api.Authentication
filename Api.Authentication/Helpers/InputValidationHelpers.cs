@@ -21,11 +21,11 @@ namespace Api.Authentication.Helpers
             }
         }
 
-        public static void ValidateResetTokenPresent(string resetToken)
+        public static void ValidateTokenPresent(string token)
         {
-            if(string.IsNullOrWhiteSpace(resetToken))
+            if(string.IsNullOrWhiteSpace(token))
             {
-                throw new AuthenticationServiceException($"Value for ${nameof(resetToken)} is null or whitespace", 4000, nameof(resetToken));
+                throw new AuthenticationServiceException($"Value for ${nameof(token)} is null or whitespace", 4000, nameof(token));
             }
         }
 
