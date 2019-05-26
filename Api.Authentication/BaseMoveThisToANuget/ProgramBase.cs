@@ -6,7 +6,7 @@ using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Compact;
 
-namespace Api.Base
+namespace Api.BaseMoveThisToANuget
 {
     public abstract class ProgramBase<TStartup> where TStartup : class
     {

@@ -21,67 +21,83 @@ namespace Api.Authentication.Services
             ILogger<AuthenticateService> logger,
             IOptions<AuthenticationServiceSettings> options,
             IDatabaseAccessService databaseAccessService,
-            ITokenService accessTokenService,
+            ITokenService tokenService,
             IHashService hashService)
         {
             _logger = logger;
             _authenticationServiceSettings = options.Value;
             _databaseAccessService = databaseAccessService;
-            _tokenService = accessTokenService;
+            _tokenService = tokenService;
             _hashService = hashService;
         }
 
-        //// TODO: reduce db calls, we are hitting it 3x!!
-        //public void SignUp(SignUpRequest req)
-        //{
-        //    try
-        //    {
-        //        _logger.LogInformation("Sign up request - email: {email}, username: {username}", req.Email, req.Username);
+        // TODO: reduce db calls, we are hitting it 3x!!
+        public void SignUp(SignUpRequest req)
+        {
+            try
+            {
+                _logger.LogInformation(
+                    "Sign up request - email: {email}, username: {username}",
+                    req.Email,
+                    req.Username);
 
-        //        // TODO: throw arg null exception instead, maybe wrap in authserviceexception?
-        //        if(req == null)
-        //        {
-        //            throw new AuthenticationServiceException("Request was null", 4000, "sign in");
-        //        }
+                if (req == null)
+                {
+                    throw new ArgumentNullException(nameof(req));
+                }
 
-        //        InputValidationHelpers.ValidateEmail(req.Email);
-        //        InputValidationHelpers.ValidateUsername(req.Username);
-        //        InputValidationHelpers.ValidatePasswordWithComplexityRequirements(req.Password);
+                InputValidationHelpers.ValidateEmail(req.Email);
+                InputValidationHelpers.ValidateUsername(req.Username);
+                InputValidationHelpers.ValidatePasswordWithComplexityRequirements(req.Password);
 
-        //        var emailExists = _databaseAccessService.GetUserByEmail(req.Email) != null;
-        //        var usernameExists = _databaseAccessService.GetUserByUsername(req.Username) != null;
+                var emailExists = _databaseAccessService.GetUserByEmail(req.Email) != null;
+                var usernameExists = _databaseAccessService.GetUserByUsername(req.Username) != null;
 
-        //        var existingCredentials = emailExists ? usernameExists ? "Email and username" : "Email" : usernameExists ? "Username" : null;
-        //        if (existingCredentials != null)
-        //        {
-        //            throw new AuthenticationServiceException($"{existingCredentials} already in use", 4000, "sign up");
-        //        }
+                var existingCredentialsErrorMessage =
+                    emailExists
+                        ? usernameExists
+                            ? "Email and username"
+                            : "Email"
+                        : usernameExists
+                            ? "Username"
+                            : null;
 
-        //        var userId = Guid.NewGuid().ToString();
-        //        var passwordHash = _hashService.CreateHash(req.Password);
+                if (existingCredentialsErrorMessage != null)
+                {
+                    throw new AuthenticationServiceException(
+                        $"{existingCredentialsErrorMessage} already in use",
+                        4000,
+                        "sign up");
+                }
 
-        //        _databaseAccessService.CreateUser(userId, req.Email, req.Username, passwordHash);
+                var userId = Guid.NewGuid().ToString();
+                var passwordHash = _hashService.CreateHash(req.Password);
 
-        //        _logger.LogInformation("User created - userId: {userId}", userId);
+                _databaseAccessService.CreateUser(userId, req.Email, req.Username, passwordHash);
 
-        //        // TODO: send email verification
+                _logger.LogInformation("User created - userId: {userId}", userId);
 
-        //        _logger.LogInformation("Sign up successful");
+                // TODO: send email verification
 
-        //    }
-        //    catch (AuthenticationServiceException e)
-        //    {
-        //        _logger.LogError("Sign up failed with error: {errorMessage}", e.Message);
-        //        throw;
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        _logger.LogError("Sign up failed with error: {errorMessage}", e.Message);
-        //        throw new Exception("An unexpected error occurred");
-        //    }
-        //}
+                _logger.LogInformation("Sign up successful");
 
-        public AuthenticateResponse Credentials(AuthenticateCredentialsRequest req)
+            }
+            catch (AuthenticationServiceException e)
+            {
+                _logger.LogError("Sign up failed with error: {errorMessage}", e.Message);
+                throw;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError("Sign up failed with error: {errorMessage}", e.Message);
+                throw new AuthenticationServiceException(
+                    $"Sign up failed with error: An unexpected error occurred",
+                    5000,
+                    "sign up");
+            }
+        }
+
+        public AuthenticateResponse SignInWithCredentials(SignInCredentialsRequest req)
         {
             try
             {
@@ -100,7 +116,10 @@ namespace Api.Authentication.Services
                 if (user == null)
                 {
                     _logger.LogInformation("Incorrect email");
-                    throw new AuthenticationServiceException("Incorrect email or password", 4000, "sign in");
+                    throw new AuthenticationServiceException(
+                        "Incorrect email or password",
+                        4000,
+                        "sign in");
                 }
 
                 if (!_hashService.CompareHash(req.Password, user.PasswordHash))
@@ -108,14 +127,19 @@ namespace Api.Authentication.Services
                     _logger.LogInformation("Incorrect password");
 
                     var newFailedAttempts = user.FailedConsecutiveSignInAttempts + 1;
-                    _databaseAccessService.SetUserFailedConsecutiveSignInAttempts(user.Id, newFailedAttempts);
+                    _databaseAccessService.SetUserFailedConsecutiveSignInAttempts(
+                        user.Id,
+                        newFailedAttempts);
 
                     if (newFailedAttempts >= _authenticationServiceSettings.MaxFailedSignInAttempts)
                     {
                         _databaseAccessService.SetUserIsLockedOut(user.Id, true);
                     }
 
-                    throw new AuthenticationServiceException("Incorrect email or password", 4000, "sign in");
+                    throw new AuthenticationServiceException(
+                        "Incorrect email or password",
+                        4000,
+                        "sign in");
                 }
 
                 if (!user.IsActive)
@@ -148,7 +172,7 @@ namespace Api.Authentication.Services
 
                 _logger.LogInformation("Sign in successful");
 
-                return new AuthenticateResponse(accessToken.ToString(), refreshToken.ToString());
+                return new AuthenticateResponse(accessToken, refreshToken);
             }
             catch (AuthenticationServiceException e)
             {
@@ -157,18 +181,21 @@ namespace Api.Authentication.Services
             }
             catch (Exception e)
             {
-                _logger.LogError("Sign in failed with error: {errorMessage}", e.Message);
-                throw new Exception("An unexpected error occurred");
+                _logger.LogError("Sign up failed with error: {errorMessage}", e.Message);
+                throw new AuthenticationServiceException(
+                    $"Sign in failed with error: An unexpected error occurred",
+                    5000,
+                    "sign in");
             }
         }
 
-        public AuthenticateResponse Token(AuthenticateTokenRequest req)
+        public AuthenticateResponse SignInWithToken(SignInTokenRequest req)
         {
             try
             {
                 _logger.LogInformation("Sign in with token request");
 
-                if(req == null)
+                if (req == null)
                 {
                     throw new ArgumentNullException(nameof(req));
                 }
@@ -176,7 +203,7 @@ namespace Api.Authentication.Services
                 if (!_tokenService.TryParseRefreshToken(req.RefreshToken, out var refreshToken)
                     || !_tokenService.VerifyRefreshToken(refreshToken))
                 {
-                    throw new AuthenticationServiceException("Invalid refresh token", 4000, "sign in with token");                    
+                    throw new AuthenticationServiceException("Invalid refresh token", 4000, "sign in with token");
                 }
 
                 if (refreshToken.UserId == null)
@@ -223,7 +250,7 @@ namespace Api.Authentication.Services
 
                 _logger.LogInformation("Sign in with token successful");
 
-                return new AuthenticateResponse(accessToken.ToString(), newRefreshToken.ToString());
+                return new AuthenticateResponse(accessToken, newRefreshToken);
             }
             catch (AuthenticationServiceException e)
             {
@@ -232,8 +259,11 @@ namespace Api.Authentication.Services
             }
             catch (Exception e)
             {
-                _logger.LogError("Sign in with token failed with error: {errorMessage}", e.Message);
-                throw new Exception("An unexpected error occurred");
+                _logger.LogError("Sign in failed with error: {errorMessage}", e.Message);
+                throw new AuthenticationServiceException(
+                    $"Sign in failed with error: An unexpected error occurred",
+                    5000,
+                    "sign in");
             }
         }
 

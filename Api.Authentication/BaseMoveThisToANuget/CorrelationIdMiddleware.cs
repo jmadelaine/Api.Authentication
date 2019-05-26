@@ -3,7 +3,7 @@ using Microsoft.Extensions.Primitives;
 using System;
 using System.Threading.Tasks;
 
-namespace Api.Base
+namespace Api.BaseMoveThisToANuget
 {
     public class CorrelationIdMiddleware
     {

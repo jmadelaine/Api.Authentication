@@ -1,4 +1,5 @@
 ﻿using Api.Authentication.Services.Interfaces;
+using System;
 
 namespace Api.Authentication.Services
 {
@@ -6,7 +7,15 @@ namespace Api.Authentication.Services
     {
         public bool CompareHash(string value, string hash)
         {
-            return BCrypt.Net.BCrypt.Verify(value, hash);
+            try
+            {
+                return BCrypt.Net.BCrypt.Verify(value, hash);
+            }
+            catch(Exception)
+            {
+                return false;
+            }
+
         }
 
         public string CreateHash(string value)

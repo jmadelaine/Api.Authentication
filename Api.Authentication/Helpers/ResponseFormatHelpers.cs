@@ -11,7 +11,7 @@ namespace Api.Authentication.Helpers
             return new OkObjectResult(result);
         }
 
-        public static IActionResult FormatAuthenticationServiceException(AuthenticationServiceException e)
+        public static IActionResult FormatAuthenticationServiceExceptionResult(AuthenticationServiceException e)
         {
             var error = new AuthenticationServiceError
             {

@@ -4,7 +4,8 @@ namespace Api.Authentication.Services.Interfaces
 {
     public interface IAuthenticateService
     {
-        AuthenticateResponse Credentials(AuthenticateCredentialsRequest req);
-        AuthenticateResponse Token(AuthenticateTokenRequest req);
+        void SignUp(SignUpRequest req);
+        AuthenticateResponse SignInWithCredentials(SignInCredentialsRequest req);
+        AuthenticateResponse SignInWithToken(SignInTokenRequest req);
     }
 }

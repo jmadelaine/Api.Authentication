@@ -4,7 +4,7 @@ using Api.Authentication.Extensions;
 using Api.Authentication.Models.Database;
 using Api.Authentication.Models.Exceptions;
 using Api.Authentication.Services.Interfaces;
-using Api.Base;
+using Api.BaseMoveThisToANuget;
 using Microsoft.Extensions.Options;
 using Neo4j.Driver.V1;
 
@@ -191,6 +191,11 @@ namespace Api.Authentication.Services
         }
 
         public User GetUserById(string id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetUserPasswordHash(string id, string passwordHash)
         {
             throw new NotImplementedException();
         }

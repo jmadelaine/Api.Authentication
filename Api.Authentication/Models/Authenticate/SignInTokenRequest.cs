@@ -1,8 +1,8 @@
 ﻿namespace Api.Authentication.Models.Authenticate
 {
-    public class AuthenticateTokenRequest
+    public class SignInTokenRequest
     {
-        public AuthenticateTokenRequest(string refreshToken)
+        public SignInTokenRequest(string refreshToken)
         {
             RefreshToken = refreshToken;
         }

@@ -9,6 +9,7 @@ namespace Api.Authentication.Services.Interfaces
         User GetUserById(string id);
         User GetUserByEmail(string email);
         User GetUserByUsername(string username);
+        void SetUserPasswordHash(string id, string passwordHash);
         void SetUserIsLockedOut(string id, bool isLockedOut);
         void SetUserLastSignInUtc(string id, DateTime lastSignInUtc);
         void SetUserFailedConsecutiveSignInAttempts(string id, int failedConsecutiveSignInAttempts);

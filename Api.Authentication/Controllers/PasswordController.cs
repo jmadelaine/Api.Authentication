@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Authentication.Controllers
 {
-    [Route("auth/password")]
+    [Route("auth/v1/password")]
     [Consumes("application/json")]
     [Produces("application/json")]
     public class PasswordController : Controller
@@ -28,7 +28,7 @@ namespace Api.Authentication.Controllers
             }
             catch(AuthenticationServiceException e)
             {
-                return ResponseFormatHelpers.FormatAuthenticationServiceException(e);
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
             }
         }
 
@@ -42,7 +42,21 @@ namespace Api.Authentication.Controllers
             }
             catch(AuthenticationServiceException e)
             {
-                return ResponseFormatHelpers.FormatAuthenticationServiceException(e);
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
+            }
+        }
+
+        [HttpPost("validateResetToken")]
+        public IActionResult ValidateResetToken([FromBody] ValidatePasswordResetTokenRequest req)
+        {
+            try
+            {
+                _passwordService.ValidateResetToken(req);
+                return new OkResult();
+            }
+            catch (AuthenticationServiceException e)
+            {
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
             }
         }
 
@@ -56,7 +70,7 @@ namespace Api.Authentication.Controllers
             }
             catch(AuthenticationServiceException e)
             {
-                return ResponseFormatHelpers.FormatAuthenticationServiceException(e);
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
             }
         }
     }

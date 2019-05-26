@@ -6,6 +6,7 @@ namespace Api.Authentication.Services.Interfaces
     {
         void Change(PasswordChangeRequest req);
         void Reset(PasswordResetRequest req);
+        void ValidateResetToken(ValidatePasswordResetTokenRequest req);
         void SendResetEmail(SendResetEmailRequest req);
     }
 }

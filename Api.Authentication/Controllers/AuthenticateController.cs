@@ -3,6 +3,7 @@ using Api.Authentication.Models.Exceptions;
 using Api.Authentication.Models.Authenticate;
 using Api.Authentication.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System;
 
 namespace Api.Authentication.Controllers
 {
@@ -18,31 +19,45 @@ namespace Api.Authentication.Controllers
             _authenticateService = authenticateService;
         }
 
-        [HttpPost("credentials")]
-        public IActionResult Credentials([FromBody] AuthenticateCredentialsRequest req)
+        [HttpPost("signUp")]
+        public IActionResult SignUp([FromBody] SignUpRequest req)
         {
             try
             {
-                var result = _authenticateService.Credentials(req);
-                return ResponseFormatHelpers.FormatSuccesfulResult(result);
+                _authenticateService.SignUp(req);
+                return new OkResult();
             }
             catch (AuthenticationServiceException e)
             {
-                return ResponseFormatHelpers.FormatAuthenticationServiceException(e);
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
             }
         }
 
-        [HttpPost("token")]
-        public IActionResult Token([FromBody] AuthenticateTokenRequest req)
+        [HttpPost("signIn/credentials")]
+        public IActionResult SignInWithCredentials([FromBody] SignInCredentialsRequest req)
         {
             try
             {
-                var result = _authenticateService.Token(req);
+                var result = _authenticateService.SignInWithCredentials(req);
                 return ResponseFormatHelpers.FormatSuccesfulResult(result);
             }
             catch (AuthenticationServiceException e)
             {
-                return ResponseFormatHelpers.FormatAuthenticationServiceException(e);
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
+            }
+        }
+
+        [HttpPost("signIn/token")]
+        public IActionResult SignInWithToken([FromBody] SignInTokenRequest req)
+        {
+            try
+            {
+                var result = _authenticateService.SignInWithToken(req);
+                return ResponseFormatHelpers.FormatSuccesfulResult(result);
+            }
+            catch (AuthenticationServiceException e)
+            {
+                return ResponseFormatHelpers.FormatAuthenticationServiceExceptionResult(e);
             }
         }
     }

@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.Swagger;
 
-namespace Api.Base
+namespace Api.BaseMoveThisToANuget
 {
     public abstract class StartupBase
     {

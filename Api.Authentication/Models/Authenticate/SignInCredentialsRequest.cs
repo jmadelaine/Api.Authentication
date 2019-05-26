@@ -1,8 +1,8 @@
 ﻿namespace Api.Authentication.Models.Authenticate
 {
-    public class AuthenticateCredentialsRequest
+    public class SignInCredentialsRequest
     {
-        public AuthenticateCredentialsRequest(string email, string password)
+        public SignInCredentialsRequest(string email, string password)
         {
             Email = email;
             Password = password;

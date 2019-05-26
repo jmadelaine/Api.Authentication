@@ -1,4 +1,4 @@
-﻿namespace Api.Base
+﻿namespace Api.BaseMoveThisToANuget
 {
     public class DatabaseSettings
     {
